@@ -11,8 +11,8 @@ on:
   schedule: [cron: "45 6 * * *"]
 
 env:
-  LIBPROJ_VERSION: 9.9.0
-  RUST_MSRV: "1.88"
+  LIBPROJ_VERSION: 9.9.1
+  RUST_MSRV: "1.90"
   RUST_LATEST: "1.99"
 
 jobs:
@@ -248,6 +248,14 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+      # The vcpkg on the runner image has PROJ 9.9.0, which is older than the
+      # minimum version. This commit adds PROJ 9.9.1. Remove this step when the
+      # runner image has PROJ 9.9.1 or later.
+      - name: Update the vcpkg ports
+        shell: bash
+        run: |
+          git -C "$VCPKG_INSTALLATION_ROOT" fetch --depth 1 origin cc8e61431599b5b3d187eeb6f08ab8c5a1a8799e
+          git -C "$VCPKG_INSTALLATION_ROOT" checkout --detach FETCH_HEAD
       - name: Configure vcpkg binary cache
         id: vcpkg
         shell: bash
@@ -281,11 +289,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # MSYS2 has PROJ 9.9.0, which is older than the minimum version, so
+        # these configurations also build PROJ from source. When MSYS2 has
+        # PROJ 9.9.1 or later, set expect_build_from_src to 0 for the first
+        # two configurations.
         include:
           - features: ""
-            expect_build_from_src: 0
+            expect_build_from_src: 1
           - features: "--features network"
-            expect_build_from_src: 0
+            expect_build_from_src: 1
           - features: "--features bundled_proj"
             expect_build_from_src: 1
           - features: "--features bundled_proj_sqlite"

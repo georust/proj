@@ -1,5 +1,8 @@
 # Unreleased
 
+- Update to PROJ 9.9.1
+- Update MSRV to 1.90
+
 # 0.28.0 - 2026-11-10
 
 - Add the `bundled_proj_sqlite` feature, which also builds SQLite from source
