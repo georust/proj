@@ -1,6 +1,15 @@
 # Unreleased
 
-- Update to PROJ 9.9.1
+# 0.33.0 - 2026-12-17
+
+- Update to proj-sys 0.29.0:
+  - Update to PROJ 9.9.1
+- Add support for 3D coordinates and time. `Coord` has new `z`, `from_xyz`, `t`
+  and `from_xyzt` methods. They have default implementations, so existing
+  implementations of `Coord` compile without changes.
+  (https://github.com/georust/proj/pull/270)
+- Implement `Coord` for `(x, y, z)` and `(x, y, z, t)` tuples
+  (https://github.com/georust/proj/pull/270)
 - Update MSRV to 1.90
 
 # 0.32.0 - 2026-11-10
