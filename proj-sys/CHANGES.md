@@ -1,5 +1,7 @@
 # Unreleased
 
+# 0.29.0 - 2026-12-17
+
 - Update to PROJ 9.9.1
 - Update MSRV to 1.90
 
