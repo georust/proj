@@ -658,7 +658,9 @@ impl ProjBuilder {
     ) -> Result<Proj, ProjCreateError> {
         ProjContext::Owned(self.ctx).transform_epsg(from, to, area)
     }
-    /// Builder version of [`create_crs_to_crs_from_pj()`](fn@Proj::create_crs_to_crs_from_pj())
+    /// Builder version of [`Proj::create_crs_to_crs_from_pj`].
+    ///
+    /// Input and output coordinates follow the source and target CRS axis order, respectively.
     pub fn proj_create_crs_to_crs_from_pj(
         self,
         source_crs: &Proj,
@@ -953,8 +955,9 @@ impl Proj {
 
     /// Create a transformation object that is a pipeline _between_ two known coordinate reference systems.
     ///
-    /// This is similar to using [`Proj::new_known_crs()`] except that it accepts existing [`Proj`] objects
-    /// instead of string identifiers.
+    /// The source and target are existing [`Proj`] objects. Input and output coordinates follow the
+    /// source and target CRS axis order, respectively. For example, EPSG:4326 uses latitude,
+    /// longitude. Use [`Proj::new_known_crs`] for visualization order.
     ///
     /// # Note on Coordinate Metadata
     /// Starting with PROJ 9.4, both source **and** target can be `CoordinateMetadata` objects, allowing for
